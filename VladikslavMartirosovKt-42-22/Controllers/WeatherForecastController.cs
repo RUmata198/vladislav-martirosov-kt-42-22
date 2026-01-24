@@ -4,7 +4,7 @@ namespace VladikslavMartirosovKt_42_22.Controllers
 {
     [ApiController]
     [Route("[controller]")]
-    public class WeatherForecastController : ControllerBase
+    public class WeatherForecastController : ControllerBase 
     {
         private static readonly string[] Summaries = new[]
         {
@@ -17,10 +17,20 @@ namespace VladikslavMartirosovKt_42_22.Controllers
         {
             _logger = logger;
         }
+        [HttpGet(Name ="AddNewSummary")]
+        public string[] AddNewSummary(string NewSummary)
+        {
+            _logger.LogError("Method was cancelled");
 
-        [HttpGet(Name = "GetWeatherForecast")]
+            var list = Summaries.ToList();
+            list.Add(NewSummary);
+            return list.ToArray();
+
+        }
+        [HttpPost(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
+            _logger.LogError("Method was called");
             return Enumerable.Range(1, 5).Select(index => new WeatherForecast
             {
                 Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
