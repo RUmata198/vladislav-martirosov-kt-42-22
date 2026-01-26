@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NLog;
 using NLog.Web;
 using VladikslavMartirosovKt_42_22.Database;
+using VladikslavMartirosovKt_42_22.ServiceExtensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,10 +21,12 @@ try
 
     builder.Services.AddDbContext<UniversityDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    builder.Services.AddServices();
+
 
     var app = builder.Build();
-    Console.WriteLine(
-   builder.Configuration.GetConnectionString("DefaultConnection"));
+
+
 
     // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
